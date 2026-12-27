@@ -344,6 +344,30 @@ border-radius:999px;background:var(--accent2-soft);color:var(--accent2);margin-b
 .eq-svg .ball-out{animation:balllift.85s.35s both}
 .eq-svg .ball-out circle{stroke:var(--accent4)}
 .eq-svg .ball-out path{stroke:var(--accent4)}
+/* 平方根：燈泡正方形 */
+.rad-svg .frame{fill:none;stroke:var(--accent);stroke-width:3.5;stroke-linejoin:round}
+.rad-svg[data-focus="intro"] .frame,.rad-svg[data-focus="rows"] .frame{
+stroke:var(--dim);stroke-dasharray:7 6;opacity:.55}
+.rad-svg .bulb-base{fill:var(--surface-alt);stroke:var(--dim);stroke-width:2.5}
+.rad-svg .bulb-cap{fill:var(--dim)}
+.rad-svg .bulb-glow{fill:#fbbf24;opacity:.22}
+.rad-svg .bulb-glass{fill:#fde68a;stroke:#b45309;stroke-width:2.5}
+.rad-svg .bulb-fil{fill:none;stroke:#b45309;stroke-width:2;stroke-linecap:round}
+@keyframes bulbon{from{opacity:0}to{opacity:1}}
+.rad-svg .bulb-anim{animation:bulbon.5s both}
+.rad-svg[data-focus="reverse"] .bulb-lit{opacity:.15}
+.rad-svg .rad-top,.rad-svg .rad-side{font-size:22px;text-anchor:middle;fill:var(--accent3)}
+.rad-svg .rad-q{fill:var(--accent4)}
+.rad-svg .rad-rownum{font-size:18px;text-anchor:middle;fill:var(--accent2)}
+.rad-svg .rad-note{font-size:19px;text-anchor:middle;fill:var(--dim)}
+.rad-svg .rad-warn{fill:var(--accent4)}
+.rad-svg .splitline{stroke:var(--accent4);stroke-width:3;stroke-dasharray:8 6}
+.rad-svg .cross-badge{fill:var(--surface);stroke:var(--accent4);stroke-width:3}
+.rad-svg .cross-text{font-size:24px;text-anchor:middle;fill:var(--accent4)}
+.rad-svg .rad-badge{fill:var(--surface);stroke:var(--accent2);stroke-width:3}
+@media (prefers-reduced-motion: reduce){
+.rad-svg .bulb-anim{animation:none!important}
+}
 @media (prefers-reduced-motion: reduce){
 .lesson-svg .cell,.lesson-svg .cellnum{animation:none!important}
 .eq-svg .ball-out{animation:none;opacity:.4}
@@ -3824,6 +3848,36 @@ answerIndex:1,
 wrongHint:"不要把左邊的 5 搬到右邊相加。想想天平：兩邊同時拿掉 5 顆，左邊只剩下盒子，右邊剩下 12−5＝7 顆，所以 x 是多少呢？再選一次看看。",
 rightText:"答對了！兩邊同時拿掉 5 顆，寫成 x＋5−5＝12−5，左邊只剩下 x，右邊剩下 7，所以盒子裡有 7 顆桌球。"
 }
+},
+radicals: {
+skillId: "radicals",
+title: "平方根動畫",
+subtitle: "把正方形倒過來看",
+duration: "約 1 分鐘",
+cardText: "25 顆燈泡排成正方形，先數每一排有 5 顆，再把問題倒過來：面積是 25，邊長是多少？看完最後有一題小測驗，答錯會給提示，可以再選一次。",
+scenes: [
+{focus:"intro", seconds:6, equation:"25 顆燈泡，排成正方形",
+caption:"這裡有 25 顆燈泡，我們把它們排成一個正方形，每一排的顆數都一樣，每一行的顆數也都一樣。先不要急著算，我們一排一排慢慢數。"},
+{focus:"rows", seconds:8, equation:"每一排 5 顆，一共 5 排",
+caption:"先數第一排：1、2、3、4、5，一排有 5 顆。再往下數，總共排了 5 排。每一排都是 5 顆，所以燈泡的總數是 5 乘以 5，一共 25 顆。"},
+{focus:"side", seconds:7, equation:"邊長 5，面積 5² = 25",
+caption:"這個正方形的每一邊都對著 5 顆燈泡，所以邊長是 5。邊長乘以邊長就是面積，5 乘以 5 等於 25，我們把 5 乘以 5 簡寫成 5 的平方，寫作 5²＝25。"},
+{focus:"reverse", seconds:8, equation:"面積 25，邊長 = ?",
+caption:"現在把問題倒過來看。假設我們只知道這個正方形的面積是 25，不知道邊長是多少。我們要找一個數，讓它自己乘以自己，剛好等於 25。想一想，哪一個數乘以自己會得到 25 呢？"},
+{focus:"root", seconds:8, equation:"√25 = 5",
+caption:"答案是 5，因為 5 乘以 5 等於 25。數學上把「哪一個正數自乘會等於 25」這個問題寫成根號 25，記作 √25，所以 √25＝5。這個 5，就叫做 25 的平方根。"},
+{focus:"nothalf", seconds:8, equation:"√25 = 5，不是 12.5",
+caption:"要小心，平方根不是把數字切一半。25 的一半是 12.5，可是 12.5 乘以 12.5 等於 156.25，早就超過 25 了。平方根問的是「哪一個數自乘等於它」，不是「它的一半是多少」。"},
+{focus:"quiz", seconds:0, equation:"√36 = ?",
+caption:"換你試試看。想像有 36 顆燈泡排成一個正方形，每一排會有幾顆？想好之後，再選出 √36 的答案。"}
+],
+quiz: {
+question:"有 36 顆燈泡排成一個正方形，每一排的顆數都一樣，每一行的顆數也都一樣。請問每一排有幾顆燈泡？也就是 √36 等於多少？",
+choices:["18，因為 36 的一半是 18", "6，因為 6 × 6 = 36", "12，因為 36 ÷ 3 = 12"],
+answerIndex:1,
+wrongHint:"平方根不是把數字切一半喔。想想看：哪一個數自己乘以自己會等於 36？先試試 5，5×5＝25，比 36 小；再試比 5 大一點的數，它自乘會不會剛好等於 36？再選一次看看。",
+rightText:"答對了！因為 6×6＝36，所以 36 顆燈泡排成正方形時，每一排有 6 顆，也就是 √36＝6。記住，平方根找的是自乘等於它的數，不是它的一半。"
+}
 }
 };
 function hasLesson(skillId){ return !!CONCEPT_LESSONS[skillId]; }
@@ -4057,7 +4111,85 @@ out += '<text class="eq-label" x="110" y="228">' + leftLabel + '</text>' +
 return '<svg class="lesson-svg eq-svg" data-focus="' + focus + '" viewBox="0 0 440 292" role="img" ' +
 'aria-label="天平左邊是盒子加桌球，右邊是桌球，兩邊平衡表示等號兩邊相等">' + out + '</svg>';
 }
-var LESSON_SVG = {pythagoras: pythagorasSvg, equation: equationSvg};
+function radBulb(x, y, r, delay){
+var s = r / 15;
+var lit = '<g class="bulb-lit' + (delay === null ? "" : " bulb-anim") + '"' +
+(delay === null ? "" : ' style="animation-delay:' + delay.toFixed(2) + 's"') + '>' +
+'<circle class="bulb-glow" cx="' + x + '" cy="' + y + '" r="' + (r * 1.35).toFixed(1) + '"/>' +
+'<circle class="bulb-glass" cx="' + x + '" cy="' + y + '" r="' + r + '"/>' +
+'<path class="bulb-fil" d="M' + (x - 5 * s).toFixed(1) + ' ' + (y + 7 * s).toFixed(1) +
+' Q' + x + ' ' + (y - 7 * s).toFixed(1) + ' ' + (x + 5 * s).toFixed(1) + ' ' +
+(y + 7 * s).toFixed(1) + '"/></g>';
+return '<circle class="bulb-base" cx="' + x + '" cy="' + y + '" r="' + r + '"/>' +
+lit +
+'<rect class="bulb-cap" x="' + (x - 5 * s).toFixed(1) + '" y="' + (y + r - 2).toFixed(1) +
+'" width="' + (10 * s).toFixed(1) + '" height="' + (7 * s).toFixed(1) + '" rx="2"/>';
+}
+function radicalsSvg(focus){
+/* 燈泡正方形：外框 x 124..324、y 56..256（邊長 200）。
+   intro 燈泡逐顆亮起；rows 逐排亮起並標排數；side 標邊長 5 與面積 25；
+   reverse 燈泡變暗、邊長變問號；root 邊長回到 5、中央標 √25；
+   nothalf 中央切一半打叉；quiz 改 6×6 共 36 顆、邊長問號。 */
+var quiz = focus === "quiz";
+var n = quiz ? 6 : 5;
+var cell = 200 / n, r = quiz ? 12 : 15;
+var out = "", row, col, x, y, delay;
+out += '<rect class="frame" x="124" y="56" width="200" height="200" rx="6"/>';
+for (row = 0; row < n; row++){
+for (col = 0; col < n; col++){
+x = +(124 + cell * (col + 0.5)).toFixed(1);
+y = +(56 + cell * (row + 0.5)).toFixed(1);
+if (focus === "intro") delay = (row * n + col) * 0.09;
+else if (focus === "rows") delay = row * 1.15 + col * 0.14;
+else delay = null;
+out += radBulb(x, y, r, delay);
+}
+}
+if (focus === "rows"){
+for (row = 0; row < n; row++){
+y = +(56 + cell * (row + 0.5)).toFixed(1);
+out += '<text class="rad-rownum bulb-anim" x="100" y="' + (y + 6) +
+'" style="animation-delay:' + (row * 1.15).toFixed(2) + 's">' + (row + 1) + '</text>';
+}
+out += '<text class="rad-top" x="224" y="38">一排 5 顆</text>';
+}
+var sideLabel = null;
+if (focus === "side" || focus === "root") sideLabel = "5";
+else if (focus === "reverse" || quiz) sideLabel = "?";
+if (sideLabel !== null){
+var qCls = sideLabel === "?" ? " rad-q" : "";
+out += '<text class="rad-top' + qCls + '" x="224" y="40">' + sideLabel + '</text>' +
+'<text class="rad-side' + qCls + '" x="94" y="164">' + sideLabel + '</text>';
+}
+if (focus === "nothalf"){
+out += '<text class="rad-top rad-q" x="224" y="40">一半？</text>' +
+'<line class="splitline" x1="224" y1="56" x2="224" y2="256"/>' +
+'<circle class="cross-badge" cx="224" cy="156" r="24"/>' +
+'<text class="cross-text" x="224" y="165">✗</text>';
+}
+var badge = null;
+if (focus === "side" || focus === "reverse") badge = "25";
+else if (focus === "root") badge = "√25";
+else if (quiz) badge = "36";
+if (badge !== null)
+out += '<circle class="rad-badge" cx="224" cy="156" r="27"/>' +
+'<text class="badgenum" x="224" y="163">' + badge + '</text>';
+var note = {
+intro:"25 顆燈泡排成正方形",
+rows:"一共 5 排",
+side:"邊長 5，面積 25",
+reverse:"面積 25，邊長是多少？",
+root:"5 的平方是 25",
+nothalf:"平方根不是把數字切一半",
+quiz:"36 顆燈泡，每一排幾顆？"
+}[focus];
+if (note)
+out += '<text class="rad-note' + (focus === "nothalf" ? " rad-warn" : "") +
+'" x="220" y="300">' + note + '</text>';
+return '<svg class="lesson-svg rad-svg" data-focus="' + focus + '" viewBox="0 0 440 330" role="img" ' +
+'aria-label="燈泡排成正方形，用邊長和面積的關係說明平方根">' + out + '</svg>';
+}
+var LESSON_SVG = {pythagoras: pythagorasSvg, equation: equationSvg, radicals: radicalsSvg};
 function renderLesson(){
 applyTheme();
 clearLessonTimer();
