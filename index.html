@@ -365,8 +365,25 @@ stroke:var(--dim);stroke-dasharray:7 6;opacity:.55}
 .rad-svg .cross-badge{fill:var(--surface);stroke:var(--accent4);stroke-width:3}
 .rad-svg .cross-text{font-size:24px;text-anchor:middle;fill:var(--accent4)}
 .rad-svg .rad-badge{fill:var(--surface);stroke:var(--accent2);stroke-width:3}
+/* 乘法公式：邊長切成兩段的正方形 */
+.poly-svg .piece{stroke-width:3;stroke-linejoin:round}
+.poly-svg .piece-a{fill:var(--accent-soft);stroke:var(--accent)}
+.poly-svg .piece-b{fill:var(--accent2-soft);stroke:var(--accent2)}
+.poly-svg .piece-m{fill:var(--accent3-soft);stroke:var(--accent3)}
+.poly-svg .frame{fill:none;stroke:var(--text);stroke-width:3.5;stroke-linejoin:round}
+.poly-svg .seg{font-size:22px;text-anchor:middle}
+.poly-svg .seg-a{fill:var(--accent)}
+.poly-svg .seg-b{fill:var(--accent2)}
+.poly-svg .piece-label{font-size:21px;text-anchor:middle}
+.poly-svg .piece-q{fill:var(--accent4)}
+.poly-svg .poly-note{font-size:19px;text-anchor:middle;fill:var(--dim)}
+.poly-svg .poly-warn{fill:var(--accent4)}
+.poly-svg .poly-badge{fill:var(--surface);stroke:var(--accent2);stroke-width:3}
+@keyframes polyin{from{opacity:0}to{opacity:1}}
+.poly-svg .poly-anim{animation:polyin.5s both}
 @media (prefers-reduced-motion: reduce){
 .rad-svg .bulb-anim{animation:none!important}
+.poly-svg .poly-anim{animation:none!important}
 }
 @media (prefers-reduced-motion: reduce){
 .lesson-svg .cell,.lesson-svg .cellnum{animation:none!important}
@@ -3878,6 +3895,36 @@ answerIndex:1,
 wrongHint:"平方根不是把數字切一半喔。想想看：哪一個數自己乘以自己會等於 36？先試試 5，5×5＝25，比 36 小；再試比 5 大一點的數，它自乘會不會剛好等於 36？再選一次看看。",
 rightText:"答對了！因為 6×6＝36，所以 36 顆燈泡排成正方形時，每一排有 6 顆，也就是 √36＝6。記住，平方根找的是自乘等於它的數，不是它的一半。"
 }
+},
+polynomial: {
+skillId: "polynomial",
+title: "(a＋b)² 為什麼不是 a²＋b²",
+subtitle: "用正方形切四塊看懂完全平方",
+duration: "約 1 分鐘",
+cardText: "先用邊長 3＋2 的正方形切成四塊，看看只算 3²＋2² 會少掉哪兩塊，再把 3 和 2 換成 a 和 b。看完最後有一題小測驗，答錯會給提示，可以再選一次。",
+scenes: [
+{focus:"intro", seconds:7, equation:"(3＋2)² = 5² = 25",
+caption:"先看一個正方形，它的邊長是 3 加 2，也就是 5。這個正方形的面積是 5 乘以 5，一共 25。我們把邊長 3 加 2 全部平方，寫成 (3＋2)²，它的值就是 25。"},
+{focus:"split", seconds:8, equation:"邊長切成 3 和 2，一共四塊",
+caption:"現在在邊長上 3 和 2 的交界處畫線，把正方形切成四塊：左上角是 3 乘以 3 的正方形，右下角是 2 乘以 2 的正方形，另外還有兩塊長方形。四塊拼在一起，才是完整的正方形。"},
+{focus:"corners", seconds:8, equation:"只算兩角：3²＋2² = 9＋4 = 13",
+caption:"如果只算左上角和右下角這兩個正方形，3 的平方是 9，2 的平方是 4，加起來只有 13。可是剛才整個正方形的面積明明是 25，13 還差了一大截，表示還有面積沒有算到。"},
+{focus:"missing", seconds:8, equation:"少掉兩塊：3×2＋3×2 = 6＋6 = 12",
+caption:"少掉的就是中間這兩塊長方形，每一塊都是 3 乘以 2，面積是 6，兩塊加起來是 12。只算 3²＋2² 的時候，這兩塊長方形被漏掉了，所以答案才會太小。"},
+{focus:"total", seconds:6, equation:"9＋6＋6＋4 = 25",
+caption:"把四塊全部加起來：9 加 6 加 6 加 4，剛好等於 25，和一開始算的整個面積完全一樣。四塊一塊都不能少，這就是 (3＋2)² 不能只寫成 3²＋2² 的原因。"},
+{focus:"formula", seconds:9, equation:"(a＋b)² = a²＋2ab＋b²",
+caption:"現在把數字 3 換成 a，把數字 2 換成 b，四塊就變成 a²、ab、ab 和 b²。中間兩塊 ab 合起來是 2ab，所以 (a＋b)² 展開之後是 a²＋2ab＋b²。中間的 2ab 不能消失，它就是剛才那兩塊長方形。"},
+{focus:"quiz", seconds:0, equation:"(x＋3)² = ?",
+caption:"換你試試看。想像一個邊長是 x 加 3 的正方形，把邊長切成 x 和 3 之後會得到四塊，中間會有兩塊長方形。想好四塊分別是多少，再選出 (x＋3)² 展開的答案。"}
+],
+quiz: {
+question:"一個正方形的邊長是 x＋3，請問它的面積 (x＋3)² 展開之後等於多少？記得把邊長切成 x 和 3 之後，四塊面積都要算進去。",
+choices:["x²＋9", "x²＋3x＋9", "x²＋6x＋9"],
+answerIndex:2,
+wrongHint:"x²＋9 只算了左上角和右下角兩個正方形，中間兩塊長方形被漏掉了。把邊長切成 x 和 3，四塊分別是 x²、3x、3x 和 9，中間兩塊合起來是多少呢？再選一次看看。",
+rightText:"答對了！四塊面積分別是 x²、3x、3x 和 9，中間兩塊 3x 加起來是 6x，所以 (x＋3)²＝x²＋6x＋9。記住，中間項不能漏掉。"
+}
 }
 };
 function hasLesson(skillId){ return !!CONCEPT_LESSONS[skillId]; }
@@ -4189,7 +4236,72 @@ out += '<text class="rad-note' + (focus === "nothalf" ? " rad-warn" : "") +
 return '<svg class="lesson-svg rad-svg" data-focus="' + focus + '" viewBox="0 0 440 330" role="img" ' +
 'aria-label="燈泡排成正方形，用邊長和面積的關係說明平方根">' + out + '</svg>';
 }
-var LESSON_SVG = {pythagoras: pythagorasSvg, equation: equationSvg, radicals: radicalsSvg};
+function polynomialSvg(focus){
+/* 邊長切兩段的正方形：外框 x 140..340、y 56..256（邊長 200），
+   切線在 x=260、y=176（3:2）。左上 3²、右下 2²、另兩塊 3×2 長方形。
+   intro 只看整塊；split 四塊依序出現；corners 只亮兩角、長方形打問號；
+   missing 只亮兩塊長方形；total 四塊全亮；formula 換成 a、b；
+   quiz 換成 x、3，中間兩塊打問號。 */
+var out = "";
+var segA = focus === "formula" ? "a" : focus === "quiz" ? "x" : "3";
+var segB = focus === "formula" ? "b" : focus === "quiz" ? "3" : "2";
+var pieces = [
+{x:140, y:56, w:120, h:120, cls:"piece-a", kind:"a"},
+{x:260, y:56, w:80, h:120, cls:"piece-m", kind:"m"},
+{x:140, y:176, w:120, h:80, cls:"piece-m", kind:"m"},
+{x:260, y:176, w:80, h:80, cls:"piece-b", kind:"b"}
+];
+var labels = {
+intro:[null, null, null, null],
+split:["3×3", "2×3", "3×2", "2×2"],
+corners:["3²＝9", "?", "?", "2²＝4"],
+missing:["9", "3×2＝6", "3×2＝6", "4"],
+total:["9", "6", "6", "4"],
+formula:["a²", "ab", "ab", "b²"],
+quiz:["x²", "?", "?", "9"]
+}[focus];
+pieces.forEach(function(p, i){
+var dim = (focus === "corners" && p.kind === "m") ||
+(focus === "missing" && p.kind !== "m");
+var anim = focus === "split" || (focus === "missing" && p.kind === "m") ||
+(focus === "formula" && p.kind === "m");
+out += '<rect class="piece ' + p.cls + (anim ? " poly-anim" : "") +
+'" x="' + p.x + '" y="' + p.y + '" width="' + p.w + '" height="' + p.h + '"' +
+(dim ? ' opacity="0.18"' : "") +
+(anim ? ' style="animation-delay:' + (i * 0.35).toFixed(2) + 's"' : "") + '/>';
+if (labels[i] !== null)
+out += '<text class="piece-label' + (labels[i] === "?" ? " piece-q" : "") +
+'" x="' + (p.x + p.w / 2) + '" y="' + (p.y + p.h / 2 + 7) + '"' +
+(dim && labels[i] !== "?" ? ' opacity="0.45"' : "") + '>' + labels[i] + '</text>';
+});
+out += '<rect class="frame" x="140" y="56" width="200" height="200"/>';
+if (focus === "intro"){
+out += '<text class="seg" x="240" y="40">3＋2</text>' +
+'<text class="seg" x="112" y="164">3＋2</text>' +
+'<circle class="poly-badge" cx="240" cy="156" r="27"/>' +
+'<text class="badgenum" x="240" y="163">25</text>';
+} else {
+out += '<text class="seg seg-a" x="200" y="40">' + segA + '</text>' +
+'<text class="seg seg-b" x="300" y="40">' + segB + '</text>' +
+'<text class="seg seg-a" x="112" y="124">' + segA + '</text>' +
+'<text class="seg seg-b" x="112" y="224">' + segB + '</text>';
+}
+var note = {
+intro:"邊長 5，面積 25",
+split:"切成四塊，一塊都不能少",
+corners:"只算兩角，還沒算滿",
+missing:"中間兩塊不能消失",
+total:"四塊加起來剛好 25",
+formula:"兩塊 ab 合起來是 2ab",
+quiz:"(x＋3)²，四塊都要算"
+}[focus];
+if (note)
+out += '<text class="poly-note' + (focus === "corners" ? " poly-warn" : "") +
+'" x="220" y="300">' + note + '</text>';
+return '<svg class="lesson-svg poly-svg" data-focus="' + focus + '" viewBox="0 0 440 330" role="img" ' +
+'aria-label="邊長切成兩段的正方形，切成四塊，說明完全平方展開時中間兩塊長方形不能漏掉">' + out + '</svg>';
+}
+var LESSON_SVG = {pythagoras: pythagorasSvg, equation: equationSvg, radicals: radicalsSvg, polynomial: polynomialSvg};
 function renderLesson(){
 applyTheme();
 clearLessonTimer();
