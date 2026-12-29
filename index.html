@@ -381,9 +381,29 @@ stroke:var(--dim);stroke-dasharray:7 6;opacity:.55}
 .poly-svg .poly-badge{fill:var(--surface);stroke:var(--accent2);stroke-width:3}
 @keyframes polyin{from{opacity:0}to{opacity:1}}
 .poly-svg .poly-anim{animation:polyin.5s both}
+/* 因式分解：積木拼回長方形 */
+.fact-svg .piece{stroke-width:3;stroke-linejoin:round}
+.fact-svg .piece-x2{fill:var(--accent-soft);stroke:var(--accent)}
+.fact-svg .piece-strip{fill:var(--accent3-soft);stroke:var(--accent3)}
+.fact-svg .piece-small{fill:var(--accent2-soft);stroke:var(--accent2)}
+.fact-svg .frame{fill:none;stroke:var(--text);stroke-width:3.5;stroke-linejoin:round}
+.fact-svg .frame-dash{fill:none;stroke:var(--dim);stroke-width:3;stroke-dasharray:8 6;stroke-linejoin:round}
+.fact-svg .gap{fill:none;stroke:var(--dim);stroke-width:3;stroke-dasharray:8 6}
+.fact-svg .seg{font-size:22px;text-anchor:middle}
+.fact-svg .seg-x{fill:var(--accent)}
+.fact-svg .seg-n{fill:var(--accent2)}
+.fact-svg .piece-label{font-size:21px;text-anchor:middle}
+.fact-svg .piece-small-label{font-size:17px;text-anchor:middle}
+.fact-svg .piece-q{fill:var(--accent4)}
+.fact-svg .fact-note{font-size:19px;text-anchor:middle;fill:var(--dim)}
+.fact-svg .fact-group{font-size:18px;text-anchor:middle;fill:var(--dim)}
+.fact-svg .fact-anno{font-size:21px;fill:var(--accent4)}
+@keyframes factin{from{opacity:0}to{opacity:1}}
+.fact-svg .fact-anim{animation:factin.5s both}
 @media (prefers-reduced-motion: reduce){
 .rad-svg .bulb-anim{animation:none!important}
 .poly-svg .poly-anim{animation:none!important}
+.fact-svg .fact-anim{animation:none!important}
 }
 @media (prefers-reduced-motion: reduce){
 .lesson-svg .cell,.lesson-svg .cellnum{animation:none!important}
@@ -3925,6 +3945,36 @@ answerIndex:2,
 wrongHint:"x²＋9 只算了左上角和右下角兩個正方形，中間兩塊長方形被漏掉了。把邊長切成 x 和 3，四塊分別是 x²、3x、3x 和 9，中間兩塊合起來是多少呢？再選一次看看。",
 rightText:"答對了！四塊面積分別是 x²、3x、3x 和 9，中間兩塊 3x 加起來是 6x，所以 (x＋3)²＝x²＋6x＋9。記住，中間項不能漏掉。"
 }
+},
+factoring: {
+skillId: "factoring",
+title: "因式分解，是把長方形拼回去",
+subtitle: "把 x²＋5x＋6 拼回長方形，讀出兩邊",
+duration: "約 1 分鐘",
+cardText: "把 x²＋5x＋6 的積木拼回長方形：大正方形和六個小方塊先放兩角，五條 x 長條拆成 2x 和 3x 剛好用完，最後讀兩邊得到 (x＋2)(x＋3)。看完最後有一題小測驗，答錯會給提示，可以再選一次。",
+scenes: [
+{focus:"intro", seconds:8, equation:"x²＋5x＋6",
+caption:"這裡有一堆積木：一塊邊長是 x 的大正方形，面積是 x²；五條長條，每條的面積是 x；還有六個小方塊，每個的面積是 1。把它們全部加起來，就是 x²＋5x＋6。因式分解要做的事，就是把這堆積木拼回一個長方形。"},
+{focus:"corners", seconds:8, equation:"先放兩角：x² 和 6",
+caption:"拼的時候先放兩個角。左上角放大正方形 x²，右下角放六個小方塊，排成寬 2、高 3 的長方形，2 乘以 3 剛好是 6。兩個角放好之後，中間還空著兩塊地方，等著用長條來補。"},
+{focus:"strips", seconds:8, equation:"5x = 2x＋3x",
+caption:"接著把五條 x 長條放進空位：右邊直著放兩條，合起來是 2x；下面橫著放三條，合起來是 3x。2x 加 3x 剛好是 5x，五條長條一條不多、一條不少，全部用完，長方形拼好了。"},
+{focus:"sides", seconds:7, equation:"面積 = (x＋2)(x＋3)",
+caption:"現在讀這個長方形的兩邊：上面那一邊是 x 加 2，旁邊那一邊是 x 加 3。長方形的面積等於長乘以寬，所以這堆積木的總面積也可以寫成 (x＋2) 乘以 (x＋3)。"},
+{focus:"rule", seconds:9, equation:"2×3 = 6，2＋3 = 5",
+caption:"注意看括號裡的 2 和 3 是怎麼來的：2 乘以 3 等於 6，剛好是小方塊的個數；2 加 3 等於 5，剛好是 x 長條的條數。所以因式分解的找法是：找兩個數，讓它們相乘等於常數項 6，相加等於 x 的係數 5。"},
+{focus:"check", seconds:8, equation:"(x＋2)(x＋3) = x²＋5x＋6",
+caption:"最後乘回去檢查一次：(x＋2) 乘以 (x＋3) 展開之後是 x² 加 3x 加 2x 加 6，中間的 3x 和 2x 合起來是 5x，得到 x²＋5x＋6，和一開始的積木完全一樣。因式分解，就是把展開的過程倒過來做。"},
+{focus:"quiz", seconds:0, equation:"x²＋7x＋12 = ?",
+caption:"換你試試看。現在積木換成 x²＋7x＋12，要找兩個數，讓它們相乘等於 12、相加等於 7。先在心裡把 12 的因數一組一組試過，再選出拼好的長方形兩邊。"}
+],
+quiz: {
+question:"有一堆積木，總面積是 x²＋7x＋12，也就是一塊 x²、七條 x 長條和十二個小方塊。把它們拼回一個長方形之後，長方形的兩邊分別是多少？也就是 x²＋7x＋12 因式分解的結果是什麼？",
+choices:["(x＋2)(x＋6)", "(x＋3)(x＋4)", "(x＋1)(x＋12)"],
+answerIndex:1,
+wrongHint:"你選的這組，兩個數相乘確實等於 12，可是還要檢查相加：它們相加等於 7 嗎？把 12 的因數一組一組試：1 和 12 相加是 13，2 和 6 相加是 8，還有一組相加剛好是 7。再選一次看看。",
+rightText:"答對了！3 乘以 4 等於 12，3 加 4 等於 7，所以 x²＋7x＋12 可以拼成兩邊分別是 x＋3 和 x＋4 的長方形，寫成 (x＋3)(x＋4)。記住找法：相乘等於常數項，相加等於 x 的係數。"
+}
 }
 };
 function hasLesson(skillId){ return !!CONCEPT_LESSONS[skillId]; }
@@ -4301,7 +4351,129 @@ out += '<text class="poly-note' + (focus === "corners" ? " poly-warn" : "") +
 return '<svg class="lesson-svg poly-svg" data-focus="' + focus + '" viewBox="0 0 440 330" role="img" ' +
 'aria-label="邊長切成兩段的正方形，切成四塊，說明完全平方展開時中間兩塊長方形不能漏掉">' + out + '</svg>';
 }
-var LESSON_SVG = {pythagoras: pythagorasSvg, equation: equationSvg, radicals: radicalsSvg, polynomial: polynomialSvg};
+function factoringSvg(focus){
+/* 積木拼長方形：拼好時外框 x 120..320、y 44..284（寬 x＋2、高 x＋3，
+   x 段 120、小方塊邊長 40）。左上 x²、右下六個小方塊排寬 2 高 3、
+   右邊兩條直長條 2x、下面三條橫長條 3x。
+   intro 積木散放；corners 先放兩角、空位打問號；strips 長條依序放進；
+   sides 讀兩邊；rule 淡化 x² 標 2×3 與 2＋3；check 乘回去；
+   quiz 只放 x²、兩邊打問號。 */
+function rect(x, y, w, h, cls, extra){
+return '<rect class="' + cls + '" x="' + x + '" y="' + y + '" width="' + w +
+'" height="' + h + '"' + (extra || "") + '/>';
+}
+function text(x, y, cls, str, extra){
+return '<text class="' + cls + '" x="' + x + '" y="' + y + '"' +
+(extra || "") + '>' + str + '</text>';
+}
+var out = "", i, r, c;
+if (focus === "intro"){
+out += rect(52, 58, 104, 104, "piece piece-x2 fact-anim") +
+text(104, 117, "piece-label", "x²") +
+text(104, 188, "fact-group", "1 塊");
+for (i = 0; i < 5; i++){
+var sx = 196 + i * 36;
+var sDelay = ' style="animation-delay:' + (0.15 + i * 0.15).toFixed(2) + 's"';
+out += rect(sx, 58, 26, 104, "piece piece-strip fact-anim", sDelay) +
+text(sx + 13, 117, "piece-small-label fact-anim", "x", sDelay);
+}
+out += text(292, 188, "fact-group", "5 條");
+for (i = 0; i < 6; i++){
+var bx = 80 + i * 48;
+var bDelay = ' style="animation-delay:' + (0.9 + i * 0.12).toFixed(2) + 's"';
+out += rect(bx, 210, 40, 40, "piece piece-small fact-anim", bDelay) +
+text(bx + 20, 236, "piece-small-label fact-anim", "1", bDelay);
+}
+out += text(220, 276, "fact-group", "6 個小方塊");
+out += text(220, 316, "fact-note", "目標：拼成一個長方形");
+return '<svg class="lesson-svg fact-svg" data-focus="' + focus + '" viewBox="0 0 440 332" role="img" ' +
+'aria-label="一塊 x 平方大正方形、五條 x 長條和六個小方塊，準備拼回長方形">' + out + '</svg>';
+}
+var quiz = focus === "quiz";
+var corners = focus === "corners";
+/* 空位（corners 與 quiz） */
+if (corners){
+out += rect(240, 44, 80, 120, "gap") + rect(120, 164, 120, 120, "gap") +
+text(280, 111, "piece-label piece-q", "?") +
+text(180, 231, "piece-label piece-q", "?");
+}
+if (quiz){
+out += rect(240, 44, 80, 240, "gap") + rect(120, 164, 120, 120, "gap") +
+text(262, 190, "piece-label piece-q", "?");
+}
+/* 六個小方塊（右下角，寬 2 高 3） */
+if (!quiz){
+for (r = 0; r < 3; r++) for (c = 0; c < 2; c++){
+var n = r * 2 + c;
+out += rect(240 + c * 40, 164 + r * 40, 40, 40,
+"piece piece-small" + (corners ? " fact-anim" : ""),
+corners ? ' style="animation-delay:' + (n * 0.18).toFixed(2) + 's"' : "");
+if (corners)
+out += text(260 + c * 40, 190 + r * 40, "piece-small-label fact-anim", "1",
+' style="animation-delay:' + (n * 0.18).toFixed(2) + 's"');
+}
+if (!corners) out += text(280, 231, "piece-label", "6");
+}
+/* 五條 x 長條：右邊直放兩條、下面橫放三條 */
+if (!corners && !quiz){
+var strips = [
+{x:240, y:44, w:40, h:120, lx:260, ly:111},
+{x:280, y:44, w:40, h:120, lx:300, ly:111},
+{x:120, y:164, w:120, h:40, lx:180, ly:191},
+{x:120, y:204, w:120, h:40, lx:180, ly:231},
+{x:120, y:244, w:120, h:40, lx:180, ly:271}
+];
+strips.forEach(function(s, idx){
+var anim = focus === "strips";
+out += rect(s.x, s.y, s.w, s.h, "piece piece-strip" + (anim ? " fact-anim" : ""),
+anim ? ' style="animation-delay:' + (idx * 0.35).toFixed(2) + 's"' : "");
+if (anim) out += text(s.lx, s.ly, "piece-label fact-anim", "x",
+' style="animation-delay:' + (idx * 0.35).toFixed(2) + 's"');
+});
+if (focus !== "strips")
+out += text(280, 111, "piece-label", "2x") +
+text(180, 231, "piece-label", "3x");
+}
+/* 左上角 x²（rule 時淡化，凸顯 2 與 3 的來歷） */
+var dimX2 = focus === "rule";
+out += rect(120, 44, 120, 120, "piece piece-x2", dimX2 ? ' opacity="0.18"' : "") +
+text(180, 111, "piece-label", "x²", dimX2 ? ' opacity="0.45"' : "");
+out += rect(120, 44, 200, 240, (corners || quiz) ? "frame-dash" : "frame");
+/* 邊長標籤 */
+if (corners){
+out += text(180, 28, "seg seg-x", "x") +
+text(280, 28, "seg piece-q", "?") +
+text(96, 111, "seg seg-x", "x") +
+text(96, 231, "seg piece-q", "?");
+} else if (quiz){
+out += text(220, 28, "seg", "x＋?") + text(82, 171, "seg", "x＋?");
+} else if (focus === "sides" || focus === "check"){
+out += '<line class="frame" x1="240" y1="38" x2="240" y2="50"/>' +
+'<line class="frame" x1="114" y1="164" x2="126" y2="164"/>' +
+text(220, 28, "seg", "x＋2") + text(82, 171, "seg", "x＋3");
+} else {
+out += text(180, 28, "seg seg-x", "x") +
+text(280, 28, "seg seg-n", "2") +
+text(96, 111, "seg seg-x", "x") +
+text(96, 231, "seg seg-n", "3");
+}
+if (focus === "rule")
+out += text(336, 120, "fact-anno fact-anim", "2×3＝6") +
+text(336, 160, "fact-anno fact-anim", "2＋3＝5",
+' style="animation-delay:0.4s"');
+var note = {
+corners:"先把兩角放好，中間還空著",
+strips:"五條長條剛好用完",
+sides:"讀兩邊：x＋2 和 x＋3",
+rule:"相乘等於 6，相加等於 5",
+check:"乘回去檢查，剛好一樣",
+quiz:"x²＋7x＋12，兩邊是多少？"
+}[focus];
+if (note) out += text(220, 316, "fact-note", note);
+return '<svg class="lesson-svg fact-svg" data-focus="' + focus + '" viewBox="0 0 440 332" role="img" ' +
+'aria-label="把 x 平方、五條 x 長條和六個小方塊拼成長方形，兩邊是 x 加 2 和 x 加 3">' + out + '</svg>';
+}
+var LESSON_SVG = {pythagoras: pythagorasSvg, equation: equationSvg, radicals: radicalsSvg, polynomial: polynomialSvg, factoring: factoringSvg};
 function renderLesson(){
 applyTheme();
 clearLessonTimer();
