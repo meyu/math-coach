@@ -400,6 +400,11 @@ stroke:var(--dim);stroke-dasharray:7 6;opacity:.55}
 .fact-svg .fact-anno{font-size:21px;fill:var(--accent4)}
 @keyframes factin{from{opacity:0}to{opacity:1}}
 .fact-svg .fact-anim{animation:factin.5s both}
+/* 配方法：沿用因式分解的積木樣式，再加缺角與方程式標註 */
+.fact-svg .gap-hot{fill:var(--accent4-soft);stroke:var(--accent4)}
+.fact-svg .piece-added{fill:var(--accent4-soft);stroke:var(--accent4)}
+.fact-svg .comp-eq{font-size:27px;fill:var(--text)}
+.fact-svg .comp-plus{font-size:27px;fill:var(--accent4)}
 @media (prefers-reduced-motion: reduce){
 .rad-svg .bulb-anim{animation:none!important}
 .poly-svg .poly-anim{animation:none!important}
@@ -3975,6 +3980,36 @@ answerIndex:1,
 wrongHint:"你選的這組，兩個數相乘確實等於 12，可是還要檢查相加：它們相加等於 7 嗎？把 12 的因數一組一組試：1 和 12 相加是 13，2 和 6 相加是 8，還有一組相加剛好是 7。再選一次看看。",
 rightText:"答對了！3 乘以 4 等於 12，3 加 4 等於 7，所以 x²＋7x＋12 可以拼成兩邊分別是 x＋3 和 x＋4 的長方形，寫成 (x＋3)(x＋4)。記住找法：相乘等於常數項，相加等於 x 的係數。"
 }
+},
+quadratic: {
+skillId: "quadratic",
+title: "配方法，就是把缺角補起來",
+subtitle: "把 x²＋6x 補成 (x＋3)²，再解方程式",
+duration: "約 1 分鐘",
+cardText: "把 6x 平均拆成 3x＋3x，貼在大正方形的右邊和下邊，右下角會空出一個缺角；補上缺角，就能把 x²＋6x＋9 寫成 (x＋3)²。看完最後有一題小測驗，答錯會給提示，可以再選一次。",
+scenes: [
+{focus:"intro", seconds:7, equation:"x²＋6x",
+caption:"這裡有一塊邊長是 x 的大正方形，面積是 x²；旁邊還有一塊總面積是 6x 的長條。我們的目標，是把這兩塊拼成一個完整的正方形，因為完整的正方形可以寫成某個邊長的平方，之後解方程式會方便很多。"},
+{focus:"split", seconds:9, equation:"6x = 3x＋3x",
+caption:"拼法是把 6x 平均拆成兩半，也就是 3x 加 3x：一半貼在大正方形的右邊，另一半貼在大正方形的下邊。貼好之後你會發現，右下角空出了一塊小小的正方形缺角，還沒有被填滿。"},
+{focus:"gap", seconds:8, equation:"缺角 = 3×3 = 9",
+caption:"仔細看這個缺角：它的上面接著寬度 3 的長條，左邊接著高度 3 的長條，所以缺角的每一邊都是 3，面積是 3 乘以 3，也就是 9。這個 9，就是我們要補上的數。"},
+{focus:"complete", seconds:8, equation:"(x＋3)² = x²＋6x＋9",
+caption:"把缺角補上 9 之後，四塊拼成一個完整的正方形，邊長是 x 加 3，面積就是 (x＋3)²。這正是乘法公式那支動畫的四塊圖，只是這次我們倒過來做：先有三塊，再把缺的那一塊補起來，這就叫做配方法。"},
+{focus:"equation", seconds:9, equation:"x²＋6x＋9 = 7＋9",
+caption:"現在來解方程式 x²＋6x＝7。左邊想補上 9 變成完整的正方形，可是方程式像天平一樣，左邊加了 9，右邊也要依等量公理同時加 9，天平才會繼續保持平衡。"},
+{focus:"solve", seconds:8, equation:"(x＋3)² = 16",
+caption:"補好之後，左邊是 (x＋3)²，右邊是 7 加 9，也就是 16。哪一個數自乘等於 16？4 和負 4 都可以，所以 x 加 3 等於 4 或負 4，算出 x 等於 1 或負 7。配方法就是先補缺角，把方程式變成完全平方，再開根號求解。"},
+{focus:"quiz", seconds:0, equation:"x²＋8x 要補多少？",
+caption:"換你試試看。現在積木換成 x²＋8x，把 8x 平均拆成兩半貼在右邊和下邊之後，右下角的缺角邊長會是多少？先想清楚缺角的邊長，再選出要補的數。"}
+],
+quiz: {
+question:"現在換一組積木：x²＋8x，也就是一塊邊長是 x 的大正方形，加上總面積是 8x 的長條。把 8x 平均拆成兩半，貼在大正方形的右邊和下邊之後，右下角會空出一個缺角。請問要補上多少，才能拼成一個完整的正方形？",
+choices:["補 8", "補 16", "補 64"],
+answerIndex:1,
+wrongHint:"先想想缺角的邊長，不要直接補 8，也不要把 8 直接平方。8x 平均拆成兩半，每一半是 4x，所以缺角的每一邊都是 4。缺角的面積是 4 乘以 4，等於多少呢？再選一次看看。",
+rightText:"答對了！8x 拆成 4x＋4x，缺角是邊長 4 的正方形，面積 4×4＝16，所以 x²＋8x＋16＝(x＋4)²。記住訣竅：先把 x 前面的數字除以 2，再把結果平方，就是要補的數。"
+}
 }
 };
 function hasLesson(skillId){ return !!CONCEPT_LESSONS[skillId]; }
@@ -4473,7 +4508,108 @@ if (note) out += text(220, 316, "fact-note", note);
 return '<svg class="lesson-svg fact-svg" data-focus="' + focus + '" viewBox="0 0 440 332" role="img" ' +
 'aria-label="把 x 平方、五條 x 長條和六個小方塊拼成長方形，兩邊是 x 加 2 和 x 加 3">' + out + '</svg>';
 }
-var LESSON_SVG = {pythagoras: pythagorasSvg, equation: equationSvg, radicals: radicalsSvg, polynomial: polynomialSvg, factoring: factoringSvg};
+function quadraticSvg(focus){
+/* 配方法拼正方形：拼好時外框 x 95..290、y 50..245（邊長 x＋3，
+   x 段 130、3 段 65；quiz 改 x＋4，x 段 115、4 段 80）。
+   左上 x²、右邊與下邊各一條 3x、右下角是缺角。
+   intro 積木散放；split 長條貼上、缺角打問號；gap 缺角亮起標 9；
+   complete 補上 9 讀邊長 x＋3；equation 左補 9 右邊同時加 9；
+   solve 右邊變 16；quiz 換成 x²＋8x、缺角打問號。 */
+function rect(x, y, w, h, cls, extra){
+return '<rect class="' + cls + '" x="' + x + '" y="' + y + '" width="' + w +
+'" height="' + h + '"' + (extra || "") + '/>';
+}
+function text(x, y, cls, str, extra){
+return '<text class="' + cls + '" x="' + x + '" y="' + y + '"' +
+(extra || "") + '>' + str + '</text>';
+}
+var out = "";
+if (focus === "intro"){
+out += rect(65, 55, 125, 125, "piece piece-x2 fact-anim") +
+text(127, 123, "piece-label", "x²") +
+text(127, 208, "fact-group", "1 塊大正方形");
+out += rect(250, 55, 75, 125, "piece piece-strip fact-anim",
+' style="animation-delay:0.35s"') +
+text(287, 123, "piece-label fact-anim", "6x",
+' style="animation-delay:0.35s"') +
+text(287, 208, "fact-group", "總面積 6x");
+out += text(220, 268, "fact-note", "目標：拼成一個完整的正方形");
+return '<svg class="lesson-svg fact-svg" data-focus="' + focus + '" viewBox="0 0 440 292" role="img" ' +
+'aria-label="一塊 x 平方大正方形和一塊總面積 6x 的長條，準備拼成完整的正方形">' + out + '</svg>';
+}
+var quiz = focus === "quiz";
+var n = quiz ? 4 : 3;
+var w2 = quiz ? 80 : 65, xw = 195 - w2;
+var FX = 95, FY = 50, cutX = FX + xw, cutY = FY + xw;
+var dashed = focus === "split" || focus === "gap" || quiz;
+/* 右邊與下邊兩條長條 */
+var strips = [
+{x:cutX, y:FY, w:w2, h:xw, lx:cutX + w2 / 2, ly:FY + xw / 2 + 7},
+{x:FX, y:cutY, w:xw, h:w2, lx:FX + xw / 2, ly:cutY + w2 / 2 + 7}
+];
+strips.forEach(function(s, idx){
+var anim = focus === "split";
+var delay = ' style="animation-delay:' + (idx * 0.35).toFixed(2) + 's"';
+out += rect(s.x, s.y, s.w, s.h, "piece piece-strip" + (anim ? " fact-anim" : ""),
+anim ? delay : "");
+out += text(s.lx, s.ly, "piece-label" + (anim ? " fact-anim" : ""), n + "x",
+anim ? delay : "");
+});
+/* 右下角缺角 */
+if (focus === "split" || quiz){
+out += rect(cutX, cutY, w2, w2, "gap") +
+text(cutX + w2 / 2, cutY + w2 / 2 + 7, "piece-label piece-q", "?");
+} else if (focus === "gap"){
+out += rect(cutX, cutY, w2, w2, "gap gap-hot fact-anim") +
+text(cutX + w2 / 2, cutY + w2 / 2 + 7, "piece-label piece-q fact-anim", "9") +
+text(304, cutY + w2 / 2 + 7, "fact-anno fact-anim", "3×3＝9",
+' style="animation-delay:0.35s"');
+} else if (focus === "equation"){
+out += rect(cutX, cutY, w2, w2, "piece piece-added fact-anim") +
+text(cutX + w2 / 2, cutY + w2 / 2 + 7, "piece-label fact-anim", "＋9");
+} else {
+var animC = focus === "complete";
+out += rect(cutX, cutY, w2, w2, "piece piece-small" + (animC ? " fact-anim" : "")) +
+text(cutX + w2 / 2, cutY + w2 / 2 + 7,
+"piece-label" + (animC ? " fact-anim" : ""), "9");
+}
+/* 左上角 x² */
+out += rect(FX, FY, xw, xw, "piece piece-x2") +
+text(FX + xw / 2, FY + xw / 2 + 7, "piece-label", "x²");
+out += rect(FX, FY, 195, 195, dashed ? "frame-dash" : "frame");
+/* 邊長標籤 */
+if (focus === "complete" || focus === "solve"){
+out += '<line class="frame" x1="' + cutX + '" y1="44" x2="' + cutX + '" y2="56"/>' +
+'<line class="frame" x1="89" y1="' + cutY + '" x2="101" y2="' + cutY + '"/>' +
+text(FX + 97, 34, "seg", "x＋3") +
+text(48, FY + 104, "seg", "x＋3");
+} else {
+out += text(FX + xw / 2, 34, "seg seg-x", "x") +
+text(cutX + w2 / 2, 34, "seg seg-n", String(n)) +
+text(FX - 24, FY + xw / 2 + 7, "seg seg-x", "x") +
+text(FX - 24, cutY + w2 / 2 + 7, "seg seg-n", String(n));
+}
+/* 方程式右邊標註 */
+if (focus === "equation"){
+out += text(304, 140, "comp-eq", "＝ 7") +
+text(304, 182, "comp-plus fact-anim", "＋ 9",
+' style="animation-delay:0.35s"');
+} else if (focus === "solve"){
+out += text(304, 161, "comp-eq", "＝ 16");
+}
+var note = {
+split:"6x 拆成 3x＋3x，右下角空了一塊",
+gap:"缺角邊長都是 3，面積 3×3＝9",
+complete:"補上 9，拼成邊長 x＋3 的正方形",
+equation:"左邊補 9，右邊同時加 9",
+solve:"x＋3＝4 或 −4，所以 x＝1 或 −7",
+quiz:"x²＋8x，缺角要補多少？"
+}[focus];
+if (note) out += text(220, 282, "fact-note", note);
+return '<svg class="lesson-svg fact-svg" data-focus="' + focus + '" viewBox="0 0 440 300" role="img" ' +
+'aria-label="把 6x 拆成 3x 加 3x 貼在大正方形右邊和下邊，右下角缺角補上 9，拼成邊長 x 加 3 的正方形">' + out + '</svg>';
+}
+var LESSON_SVG = {pythagoras: pythagorasSvg, equation: equationSvg, radicals: radicalsSvg, polynomial: polynomialSvg, factoring: factoringSvg, quadratic: quadraticSvg};
 function renderLesson(){
 applyTheme();
 clearLessonTimer();
