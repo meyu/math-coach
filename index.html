@@ -405,10 +405,28 @@ stroke:var(--dim);stroke-dasharray:7 6;opacity:.55}
 .fact-svg .piece-added{fill:var(--accent4-soft);stroke:var(--accent4)}
 .fact-svg .comp-eq{font-size:27px;fill:var(--text)}
 .fact-svg .comp-plus{font-size:27px;fill:var(--accent4)}
+/* 一次函數：座標平面上的樓梯 */
+.lin-svg .axis{stroke:var(--dim);stroke-width:3;stroke-linecap:round}
+.lin-svg .grid{stroke:var(--border);stroke-width:1.5}
+.lin-svg .tick{font-size:16px;text-anchor:middle;fill:var(--dim)}
+.lin-svg .axislabel{font-size:18px;fill:var(--dim)}
+.lin-svg .stair{fill:none;stroke:var(--accent2);stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
+.lin-svg .stair-dim{opacity:.4}
+.lin-svg .stair-quiz{stroke-dasharray:9 7}
+.lin-svg .diag{stroke:var(--accent4);stroke-width:4.5;stroke-dasharray:10 7;stroke-linecap:round}
+.lin-svg .pt-start{fill:var(--accent);stroke:var(--surface);stroke-width:2.5}
+.lin-svg .pt{fill:var(--accent3);stroke:var(--surface);stroke-width:2.5}
+.lin-svg .lab-start{font-size:19px;fill:var(--accent)}
+.lin-svg .lab{font-size:19px;fill:var(--accent3)}
+.lin-svg .up{font-size:17px;fill:var(--accent2)}
+.lin-svg .lin-note{font-size:19px;text-anchor:middle;fill:var(--dim)}
+@keyframes linin{from{opacity:0}to{opacity:1}}
+.lin-svg .lin-anim{animation:linin.55s both}
 @media (prefers-reduced-motion: reduce){
 .rad-svg .bulb-anim{animation:none!important}
 .poly-svg .poly-anim{animation:none!important}
 .fact-svg .fact-anim{animation:none!important}
+.lin-svg .lin-anim{animation:none!important}
 }
 @media (prefers-reduced-motion: reduce){
 .lesson-svg .cell,.lesson-svg .cellnum{animation:none!important}
@@ -4010,6 +4028,39 @@ answerIndex:1,
 wrongHint:"先想想缺角的邊長，不要直接補 8，也不要把 8 直接平方。8x 平均拆成兩半，每一半是 4x，所以缺角的每一邊都是 4。缺角的面積是 4 乘以 4，等於多少呢？再選一次看看。",
 rightText:"答對了！8x 拆成 4x＋4x，缺角是邊長 4 的正方形，面積 4×4＝16，所以 x²＋8x＋16＝(x＋4)²。記住訣竅：先把 x 前面的數字除以 2，再把結果平方，就是要補的數。"
 }
+},
+linear_function: {
+skillId: "linear_function",
+title: "一次函數，就是每一步爬一樣高",
+subtitle: "用樓梯看懂 y＝2x＋1 裡的 2 和 1",
+duration: "約 1 分鐘",
+cardText: "把 y＝2x＋1 想成一座樓梯：先站上起點 (0, 1)，再一步步往右走、每步往上爬 2，最後把落腳點連成直線，分清楚哪個數字管陡、哪個數字管起點。看完最後有一題小測驗，答錯會給提示，可以再選一次。",
+scenes: [
+{focus:"start", seconds:8, equation:"y＝2x＋1，先站上起點 (0, 1)",
+caption:"先想像一座樓梯。還沒開始走，也就是 x 等於 0 的時候，你已經站在高度 1 的地方。這個「一開始的高度」，就是式子最後的 ＋1，它管的是從多高出發。"},
+{focus:"step1", seconds:8, equation:"往右一步：x 從 0 到 1，y 從 1 到 3",
+caption:"往右走一步，x 從 0 變成 1，高度從 1 爬到 3，一口氣往上 2。這個「每一步爬多高」，就是 x 前面的 2，它管的是這座樓梯陡不陡。"},
+{focus:"step2", seconds:8, equation:"再往右一步：x 從 1 到 2，y 從 3 到 5",
+caption:"再往右一步，x 變成 2，高度又往上 2，來到 5。每一步爬的高度都一樣，不會忽高忽低，這就是「一次」函數最核心的樣子。"},
+{focus:"step3", seconds:8, equation:"y＝2×3＋1＝7",
+caption:"第三步來到 (3, 7)。檢查一下：y 等於 2 乘以 3 再加 1，剛好是 7，沒錯。式子其實就是在說：高度等於每步爬的高度乘以步數，再加上起點高度。"},
+{focus:"line", seconds:9, equation:"2 管陡不陡，1 管起點多高",
+caption:"把每個落腳點連起來，就是一條直線。所以記住兩個數字的分工：x 前面的數字管「陡不陡」，也就是每一步爬多高；最後的數字管「從多高出發」，也就是起點高度。兩個不要搞混。"},
+{focus:"quiz", seconds:0, equation:"y＝3x＋2，x 從 1 變成 2",
+caption:"換你試試看。換一座樓梯 y＝3x＋2，先分清楚哪個數字管每一步爬多高、哪個數字管起點高度，再想 x 從 1 變成 2 的時候，y 會增加多少。想好之後再選出答案。"}
+],
+quiz: {
+question:"換一座樓梯，一次函數是 y＝3x＋2。當 x 從 1 變成 2，也就是往右多走一步的時候，請問 y 會增加多少？",
+choices:["增加 2，因為最後寫 ＋2", "增加 3，因為每一步爬 3", "增加 5，因為 3＋2＝5"],
+answerIndex:1,
+wrongHint:"先分清楚兩個數字的分工：x 前面的數字管每一步爬多高，最後的數字管起點高度。x 從 1 到 2 只多走一步，所以 y 增加的量，就是那一步爬的高度。再選一次看看。",
+wrongHints:[
+"再想想：＋2 是還沒走之前就站好的起點高度，走幾步都不會變。會跟著步數增加的，是 x 前面的數字喔。再選一次看看。",
+"",
+"兩個數字的工作不一樣，不能加在一起：3 管每一步爬多高，2 管起點多高。x 從 1 到 2 只多走一步，所以只多爬那一步的高度。再選一次看看。"
+],
+rightText:"答對了！x 前面的 3 是每一步爬的高度，所以 x 多 1，y 就多 3；最後的 ＋2 只是起點高度，不會跟著步數增加。記住分工：前面的數字管陡不陡，最後的數字管從多高出發。"
+}
 }
 };
 function hasLesson(skillId){ return !!CONCEPT_LESSONS[skillId]; }
@@ -4609,7 +4660,92 @@ if (note) out += text(220, 282, "fact-note", note);
 return '<svg class="lesson-svg fact-svg" data-focus="' + focus + '" viewBox="0 0 440 300" role="img" ' +
 'aria-label="把 6x 拆成 3x 加 3x 貼在大正方形右邊和下邊，右下角缺角補上 9，拼成邊長 x 加 3 的正方形">' + out + '</svg>';
 }
-var LESSON_SVG = {pythagoras: pythagorasSvg, equation: equationSvg, radicals: radicalsSvg, polynomial: polynomialSvg, factoring: factoringSvg, quadratic: quadraticSvg};
+function linearSvg(focus){
+/* 一次函數樓梯：原點 (70,282)，x 每步 100，y 每單位 30。
+   y＝2x＋1 落腳點 (0,1) (1,3) (2,5) (3,7) 依序出現，
+   line 把落腳點連成直線；quiz 換 y＝3x＋2 的虛線樓梯，
+   落腳點高度打問號，不先洩漏答案。 */
+function text(x, y, cls, str, extra){
+return '<text class="' + cls + '" x="' + x + '" y="' + y + '"' +
+(extra || "") + '>' + str + '</text>';
+}
+function pt(x, y, cls, anim){
+return '<circle class="' + cls + (anim ? " lin-anim" : "") + '" cx="' + x +
+'" cy="' + y + '" r="9"' +
+(anim ? ' style="animation-delay:0.35s"' : "") + '/>';
+}
+var out = "";
+/* 格線與座標軸 */
+[170, 270, 370].forEach(function(x){
+out += '<line class="grid" x1="' + x + '" y1="282" x2="' + x + '" y2="42"/>';
+});
+out += '<line class="axis" x1="70" y1="282" x2="418" y2="282"/>' +
+'<line class="axis" x1="70" y1="282" x2="70" y2="26"/>' +
+text(70, 308, "tick", "0") + text(170, 308, "tick", "1") +
+text(270, 308, "tick", "2") + text(370, 308, "tick", "3") +
+text(410, 272, "axislabel", "x") + text(48, 38, "axislabel", "y");
+if (focus === "quiz"){
+/* y＝3x＋2：起點 (0,2)，之後兩步高度先打問號 */
+out += '<path class="stair stair-quiz lin-anim" d="M70 222 H170 V132 H270 V42"/>' +
+pt(70, 222, "pt-start", false) +
+text(86, 216, "lab-start", "起點 (0, 2)") +
+pt(170, 132, "pt", true) + text(186, 126, "lab lin-anim", "(1, ?)",
+' style="animation-delay:0.35s"') +
+pt(270, 42, "pt", true) + text(286, 52, "lab lin-anim", "(2, ?)",
+' style="animation-delay:0.35s"');
+out += text(220, 330, "lin-note", "多走一步，y 增加多少？");
+return '<svg class="lesson-svg lin-svg" data-focus="' + focus + '" viewBox="0 0 440 342" role="img" ' +
+'aria-label="一次函數 y 等於 3x 加 2 的樓梯，起點是 (0, 2)，往右走兩步的高度先打問號">' + out + '</svg>';
+}
+var step = {start:0, step1:1, step2:2, step3:3, line:3}[focus];
+var dim = focus === "line" ? " stair-dim" : "";
+var stairs = [
+"M70 252 H170 V192",
+"M170 192 H270 V132",
+"M270 132 H370 V72"
+];
+var pts = [
+{x:70, y:252, cls:"pt-start", lab:"起點 (0, 1)", labCls:"lab-start", lx:86, ly:246},
+{x:170, y:192, cls:"pt", lab:"(1, 3)", labCls:"lab", lx:186, ly:186},
+{x:270, y:132, cls:"pt", lab:"(2, 5)", labCls:"lab", lx:286, ly:126},
+{x:370, y:72, cls:"pt", lab:"(3, 7)", labCls:"lab", lx:362, ly:56, anchor:' text-anchor="end"'}
+];
+var ups = [
+{x:180, y:228}, {x:280, y:168}, {x:362, y:108, anchor:' text-anchor="end"'}
+];
+for (var i = 0; i < step; i++){
+var isNew = focus !== "line" && i === step - 1;
+out += '<path class="stair' + dim + (isNew ? " lin-anim" : "") +
+'" d="' + stairs[i] + '"/>';
+}
+if (focus === "line"){
+out += '<line class="diag lin-anim" x1="70" y1="252" x2="370" y2="72"/>';
+}
+for (var j = 0; j <= step; j++){
+var p = pts[j];
+var fresh = focus !== "line" && j === step;
+out += pt(p.x, p.y, p.cls, fresh) +
+text(p.lx, p.ly, p.labCls + (fresh ? " lin-anim" : ""), p.lab,
+(p.anchor || "") + (fresh ? ' style="animation-delay:0.35s"' : ""));
+if (j > 0 && focus !== "line"){
+var u = ups[j - 1];
+var upFresh = j === step;
+out += text(u.x, u.y, "up" + (upFresh ? " lin-anim" : ""), "往上 2",
+(u.anchor || "") + (upFresh ? ' style="animation-delay:0.55s"' : ""));
+}
+}
+var note = {
+start:"還沒走，已經站在高度 1",
+step1:"往右一步，往上爬 2",
+step2:"每一步都往上爬 2",
+step3:"高度＝2×步數＋起點高度",
+line:"落腳點連起來，就是一條直線"
+}[focus];
+if (note) out += text(220, 330, "lin-note", note);
+return '<svg class="lesson-svg lin-svg" data-focus="' + focus + '" viewBox="0 0 440 342" role="img" ' +
+'aria-label="座標平面上的樓梯：起點 (0, 1)，每往右一步就往上爬 2，落腳點連起來是一條直線">' + out + '</svg>';
+}
+var LESSON_SVG = {pythagoras: pythagorasSvg, equation: equationSvg, radicals: radicalsSvg, polynomial: polynomialSvg, factoring: factoringSvg, quadratic: quadraticSvg, linear_function: linearSvg};
 function renderLesson(){
 applyTheme();
 clearLessonTimer();
@@ -4652,7 +4788,8 @@ return '<button type="button" class="' + cls + '" data-action="lesson-choice" da
 }).join("") + '</div>';
 if (lesson.quizState === "wrong")
 html += '<div class="hintbox" aria-live="polite"><strong>提示：</strong>' +
-esc(quiz.wrongHint) + '</div>';
+esc((quiz.wrongHints && quiz.wrongHints[lesson.quizSelected]) ||
+quiz.wrongHint) + '</div>';
 if (lesson.quizState === "right"){
 html += '<div class="feedback right" aria-live="polite"><h3>小測驗完成</h3><div>' +
 esc(quiz.rightText) + '</div></div>';
