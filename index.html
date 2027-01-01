@@ -260,7 +260,7 @@ color:var(--on-accent);display:flex;align-items:center;justify-content:center}
 .lessoncard h2{margin-bottom:4px}
 .lessoncard p{margin:0;color:var(--dim);line-height:1.65}
 .lessoncard .bigbtn{margin-top:12px}
-.lessonbtn{margin-top:10px}
+.lessonbtn{margin-top:10px;margin-right:8px}
 .lessonhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .lessonstage{background:var(--surface);border:2px solid var(--border);border-radius:20px;
 padding:14px 12px 10px;margin:12px 0;text-align:center}
@@ -422,11 +422,23 @@ stroke:var(--dim);stroke-dasharray:7 6;opacity:.55}
 .lin-svg .lin-note{font-size:19px;text-anchor:middle;fill:var(--dim)}
 @keyframes linin{from{opacity:0}to{opacity:1}}
 .lin-svg .lin-anim{animation:linin.55s both}
+/* 聯立方程式：兩條線索的交會點（沿用一次函數座標平面） */
+.sys-svg .clue1{stroke:var(--accent4);stroke-width:6;stroke-linecap:round}
+.sys-svg .clue2{stroke:var(--accent2);stroke-width:6;stroke-linecap:round}
+.sys-svg .lab-clue1{font-size:19px;fill:var(--accent4)}
+.sys-svg .lab-clue2{font-size:19px;fill:var(--accent2)}
+.sys-svg .cand{fill:var(--accent3);stroke:var(--surface);stroke-width:2.5}
+.sys-svg .cand-dim{opacity:.3}
+.sys-svg .hit{fill:var(--accent);stroke:var(--surface);stroke-width:3}
+.sys-svg .lab-hit{font-size:20px;fill:var(--accent)}
+@keyframes sysin{from{opacity:0}to{opacity:1}}
+.sys-svg .sys-anim{animation:sysin.55s both}
 @media (prefers-reduced-motion: reduce){
 .rad-svg .bulb-anim{animation:none!important}
 .poly-svg .poly-anim{animation:none!important}
 .fact-svg .fact-anim{animation:none!important}
 .lin-svg .lin-anim{animation:none!important}
+.sys-svg .sys-anim{animation:none!important}
 }
 @media (prefers-reduced-motion: reduce){
 .lesson-svg .cell,.lesson-svg .cellnum{animation:none!important}
@@ -3416,9 +3428,12 @@ return '<div class="skill"><div class="skillhead">' +
 '<span class="skillmeta">' + meta + '</span></div>' +
 '<div class="bar" role="img" aria-label="'+esc(def.name)+'熟練度 '+Math.round(st.mastery)+'%">' +
 '<i style="width:' + Math.min(100, st.mastery) + '%"></i></div>' +
-(hasLesson(def.id) ?
-'<button type="button" class="ghostbtn lessonbtn" data-action="open-lesson" data-id="' +
-def.id + '">看動畫學觀念（' + esc(CONCEPT_LESSONS[def.id].duration) + '）</button>' : "") +
+lessonsForSkill(def.id).map(function(lessonId){
+return '<button type="button" class="ghostbtn lessonbtn" data-action="open-lesson" data-id="' +
+lessonId + '">' + (lessonId === def.id ? "看動畫學觀念" :
+"看動畫：" + esc(CONCEPT_LESSONS[lessonId].title.split("，")[0])) +
+'（' + esc(CONCEPT_LESSONS[lessonId].duration) + '）</button>';
+}).join("") +
 '</div>';
 }
 function skillMap(){
@@ -4061,9 +4076,55 @@ wrongHints:[
 ],
 rightText:"答對了！x 前面的 3 是每一步爬的高度，所以 x 多 1，y 就多 3；最後的 ＋2 只是起點高度，不會跟著步數增加。記住分工：前面的數字管陡不陡，最後的數字管從多高出發。"
 }
+},
+system_of_equations: {
+skillId: "linear_function",
+title: "聯立方程式，是兩條線索的交會點",
+subtitle: "兩條線只交會在一個點，那就是解",
+duration: "約 1 分鐘",
+cardText: "先用 x＋y＝5 看一條線索為什麼定不下來：符合的組合有很多，會連成一條往下斜的線；再加上 y＝x＋1 這條樓梯線，兩條線只交會在 (2, 3)，同時符合兩條線索的那一點就是解。看完最後有一題小測驗，答錯會給提示，可以再選一次。",
+scenes: [
+{focus:"intro", seconds:7, equation:"線索一：x＋y＝5",
+caption:"先看第一條線索：兩個數加起來是 5。符合的組合有很多，(1, 4)、(2, 3)、(3, 2) 都可以，所以光靠這一條線索，還定不下來到底是哪一組。"},
+{focus:"line1", seconds:8, equation:"x＋y＝5 的組合連成一條線",
+caption:"把所有「加起來是 5」的組合都點在圖上，它們會連成一條往下斜的線。這條線上的每一點都符合線索一，可是還不知道答案是線上的哪一點。"},
+{focus:"line2", seconds:8, equation:"再加線索二：y＝x＋1",
+caption:"現在加上第二條線索：y 比 x 多 1。這就是一次函數那支動畫的樓梯，起點高度是 1、每一步爬 1；符合它的組合也連成一條線，不過是往上斜的。"},
+{focus:"hit", seconds:8, equation:"交會點 (2, 3) 就是解",
+caption:"兩條線只交會在一個點，就是 (2, 3)。這一點同時站在兩條線上，所以它同時符合兩條線索；同時符合兩個方程式的那一組數，就是聯立方程式的解。"},
+{focus:"check", seconds:8, equation:"2＋3＝5，而且 3＝2＋1",
+caption:"最後代回去檢查一次：2 加 3 等於 5，符合線索一；3 等於 2 加 1，符合線索二。兩條都對，才算真的解出來；只符合一條的，都還不算。"},
+{focus:"quiz", seconds:0, equation:"x＋y＝7，而且 y＝x＋3",
+caption:"換你試試看。換兩條線索：x 加 y 等於 7，而且 y 等於 x 加 3。記得兩條線索都要檢查，只符合一條的不算。想好之後，再選出同時符合兩條的那一組。"}
+],
+quiz: {
+question:"換兩條線索：x＋y＝7，而且 y＝x＋3。請問哪一組 x 和 y 同時符合這兩條線索？",
+choices:["x＝3，y＝4，因為加起來是 7", "x＝2，y＝5，兩條都符合", "x＝4，y＝3，因為加起來也是 7"],
+answerIndex:1,
+wrongHint:"只符合一條線索還不算解喔。把你選的那一組代回去，兩條都要檢查：第一條看 x＋y 是不是 7，第二條看 y 是不是比 x 多 3。再選一次看看。",
+wrongHints:[
+"3＋4＝7 只過了第一條；第二條要求 y 比 x 多 3，但 4 只比 3 多 1。只站在一條線上，還不是交會點喔。再選一次看看。",
+"",
+"4＋3＝7 只過了第一條；第二條要求 y 比 x 多 3，但這裡 y＝3 反而比 x＝4 小。兩條都要符合才算解。再選一次看看。"
+],
+rightText:"答對了！2＋5＝7 符合第一條，5＝2＋3 符合第二條，兩條都過關，這就是兩條線的交會點。記住：只符合一條不算解，兩條都符合的那一組才是聯立方程式的解。"
+}
 }
 };
 function hasLesson(skillId){ return !!CONCEPT_LESSONS[skillId]; }
+/* 沒有自己節點的動畫掛在相關節點與題目上加入口：
+   聯立方程式掛在簡單方程式與一次函數（它的兩條線索各來自這兩課）。 */
+var LESSON_LINKS = {
+equation: ["system_of_equations"],
+linear_function: ["system_of_equations"]
+};
+function lessonsForSkill(skillId){
+var ids = hasLesson(skillId) ? [skillId] : [];
+(LESSON_LINKS[skillId] || []).forEach(function(id){
+if (CONCEPT_LESSONS[id] && ids.indexOf(id) < 0) ids.push(id);
+});
+return ids;
+}
 var lesson = null;
 var lessonTimer = null;
 function clearLessonTimer(){
@@ -4745,7 +4806,89 @@ if (note) out += text(220, 330, "lin-note", note);
 return '<svg class="lesson-svg lin-svg" data-focus="' + focus + '" viewBox="0 0 440 342" role="img" ' +
 'aria-label="座標平面上的樓梯：起點 (0, 1)，每往右一步就往上爬 2，落腳點連起來是一條直線">' + out + '</svg>';
 }
-var LESSON_SVG = {pythagoras: pythagorasSvg, equation: equationSvg, radicals: radicalsSvg, polynomial: polynomialSvg, factoring: factoringSvg, quadratic: quadraticSvg, linear_function: linearSvg};
+function systemSvg(focus){
+/* 聯立方程式：原點 (70,282)，x 每單位 80，y 每單位 44。
+   線索一 x＋y＝5 是往下斜的線 (0,5)-(4,1)，
+   線索二 y＝x＋1 是往上斜的樓梯線 (0,1)-(4,5)，
+   兩線交會於 (2,3)；quiz 只放三組候選點，不畫線、不洩漏。 */
+function text(x, y, cls, str, extra){
+return '<text class="' + cls + '" x="' + x + '" y="' + y + '"' +
+(extra || "") + '>' + str + '</text>';
+}
+function px(x){ return 70 + 80 * x; }
+function py(y){ return 282 - 44 * y; }
+function cand(x, y, dim, anim){
+return '<circle class="cand' + (dim ? " cand-dim" : "") +
+(anim ? " sys-anim" : "") + '" cx="' + px(x) + '" cy="' + py(y) + '" r="9"' +
+(anim ? ' style="animation-delay:0.35s"' : "") + '/>' +
+text(px(x), py(y) - 17, "lab" + (dim ? " cand-dim" : "") +
+(anim ? " sys-anim" : ""), "(" + x + ", " + y + ")",
+' text-anchor="middle"' + (anim ? ' style="animation-delay:0.35s"' : ""));
+}
+var out = "";
+[1, 2, 3, 4].forEach(function(x){
+out += '<line class="grid" x1="' + px(x) + '" y1="282" x2="' + px(x) + '" y2="42"/>';
+});
+[1, 2, 3, 4, 5].forEach(function(y){
+out += '<line class="grid" x1="70" y1="' + py(y) + '" x2="' + px(4) + '" y2="' + py(y) + '"/>';
+});
+out += '<line class="axis" x1="70" y1="282" x2="418" y2="282"/>' +
+'<line class="axis" x1="70" y1="282" x2="70" y2="26"/>' +
+text(70, 308, "tick", "0") + text(px(1), 308, "tick", "1") +
+text(px(2), 308, "tick", "2") + text(px(3), 308, "tick", "3") +
+text(px(4), 308, "tick", "4") +
+text(410, 272, "axislabel", "x") + text(48, 38, "axislabel", "y");
+var note, aria;
+if (focus === "quiz"){
+out += cand(3, 4, false, true) + cand(2, 5, false, true) + cand(4, 3, false, true);
+note = "哪一組同時符合兩條線索？";
+aria = "座標平面上有三組候選的點：(3, 4)、(2, 5) 和 (4, 3)，要選出同時符合兩條線索的那一組";
+} else {
+var showLine1 = focus !== "intro";
+var showLine2 = focus === "line2" || focus === "hit" || focus === "check";
+var showHit = focus === "hit" || focus === "check";
+if (showLine1){
+out += '<line class="clue1' + (focus === "line1" ? " sys-anim" : "") +
+'" x1="' + px(0) + '" y1="' + py(5) + '" x2="' + px(4) + '" y2="' + py(1) + '"' +
+(focus === "line1" ? ' style="animation-delay:0.35s"' : "") + '/>' +
+text(84, 50, "lab-clue1" + (focus === "line1" ? " sys-anim" : ""),
+"線索一：x＋y＝5",
+focus === "line1" ? ' style="animation-delay:0.35s"' : "");
+}
+if (showLine2){
+out += '<line class="clue2' + (focus === "line2" ? " sys-anim" : "") +
+'" x1="' + px(0) + '" y1="' + py(1) + '" x2="' + px(4) + '" y2="' + py(5) + '"' +
+(focus === "line2" ? ' style="animation-delay:0.35s"' : "") + '/>' +
+text(398, 50, "lab-clue2" + (focus === "line2" ? " sys-anim" : ""),
+"線索二：y＝x＋1",
+' text-anchor="end"' + (focus === "line2" ? ' style="animation-delay:0.35s"' : ""));
+}
+out += cand(1, 4, showLine2, focus === "intro") +
+cand(3, 2, showLine2, focus === "intro");
+if (showHit){
+out += '<circle class="hit' + (focus === "hit" ? " sys-anim" : "") +
+'" cx="' + px(2) + '" cy="' + py(3) + '" r="12"' +
+(focus === "hit" ? ' style="animation-delay:0.35s"' : "") + '/>' +
+text(px(2) + 20, py(3) - 12, "lab-hit" + (focus === "hit" ? " sys-anim" : ""),
+"交會點 (2, 3)",
+focus === "hit" ? ' style="animation-delay:0.35s"' : "");
+} else {
+out += cand(2, 3, false, focus === "intro");
+}
+note = {
+intro:"加起來是 5 的組合有很多",
+line1:"線上的每一點都符合線索一",
+line2:"第二條線索也是一條線，往上斜",
+hit:"同時站在兩條線上，就是解",
+check:"兩條都檢查通過，才算解出來"
+}[focus];
+aria = "座標平面上，x 加 y 等於 5 的往下斜的線，和 y 等於 x 加 1 的往上斜的線，只交會於點 (2, 3)";
+}
+if (note) out += text(220, 330, "lin-note", note);
+return '<svg class="lesson-svg lin-svg sys-svg" data-focus="' + focus +
+'" viewBox="0 0 440 342" role="img" aria-label="' + aria + '">' + out + '</svg>';
+}
+var LESSON_SVG = {pythagoras: pythagorasSvg, equation: equationSvg, radicals: radicalsSvg, polynomial: polynomialSvg, factoring: factoringSvg, quadratic: quadraticSvg, linear_function: linearSvg, system_of_equations: systemSvg};
 function renderLesson(){
 applyTheme();
 clearLessonTimer();
@@ -4865,10 +5008,13 @@ html += '<button type="button" class="speakbtn" data-action="speak" data-idle-la
 '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
 '<path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12"/></svg>' +
 '<span class="speaklabel">'+(speaking ? "停止朗讀" : "念題目")+'</span></button>';
-if (hasLesson(q.skillId))
-html += '<button type="button" class="speakbtn" data-action="open-lesson" data-id="' + q.skillId + '">' +
+lessonsForSkill(q.skillId).forEach(function(lessonId){
+html += '<button type="button" class="speakbtn" data-action="open-lesson" data-id="' + lessonId + '">' +
 '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>' +
-(session.answered? "看動畫複習": "先看動畫") + '</button>';
+(lessonId === q.skillId ?
+(session.answered? "看動畫複習": "先看動畫") :
+"看" + esc(CONCEPT_LESSONS[lessonId].title.split("，")[0]) + "動畫") + '</button>';
+});
 html += '</div>';
 if (speechSupported() && !session.answered) html += speechNoteHtml();
 if (slot.keyword && !session.answered)
