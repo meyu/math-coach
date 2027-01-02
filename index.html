@@ -433,12 +433,24 @@ stroke:var(--dim);stroke-dasharray:7 6;opacity:.55}
 .sys-svg .lab-hit{font-size:20px;fill:var(--accent)}
 @keyframes sysin{from{opacity:0}to{opacity:1}}
 .sys-svg .sys-anim{animation:sysin.55s both}
+/* 相似形：小三角形放大成大三角形（像放大照片不變形） */
+.sim-svg .tri-small{fill:var(--accent3-soft);stroke:var(--accent3);stroke-width:4;stroke-linejoin:round}
+.sim-svg .tri-big{fill:var(--accent2-soft);stroke:var(--accent2);stroke-width:4;stroke-linejoin:round}
+.sim-svg .tri-dim{opacity:.3}
+.sim-svg .side-small{font-size:20px;fill:var(--accent3)}
+.sim-svg .side-big{font-size:21px;fill:var(--accent2)}
+.sim-svg .zoom{font-size:26px;fill:var(--accent4)}
+.sim-svg .ratio{font-size:18px;text-anchor:middle;fill:var(--dim)}
+.sim-svg .sim-note{font-size:19px;text-anchor:middle;fill:var(--dim)}
+@keyframes simin{from{opacity:0}to{opacity:1}}
+.sim-svg .sim-anim{animation:simin.55s both}
 @media (prefers-reduced-motion: reduce){
 .rad-svg .bulb-anim{animation:none!important}
 .poly-svg .poly-anim{animation:none!important}
 .fact-svg .fact-anim{animation:none!important}
 .lin-svg .lin-anim{animation:none!important}
 .sys-svg .sys-anim{animation:none!important}
+.sim-svg .sim-anim{animation:none!important}
 }
 @media (prefers-reduced-motion: reduce){
 .lesson-svg .cell,.lesson-svg .cellnum{animation:none!important}
@@ -4109,14 +4121,49 @@ wrongHints:[
 ],
 rightText:"答對了！2＋5＝7 符合第一條，5＝2＋3 符合第二條，兩條都過關，這就是兩條線的交會點。記住：只符合一條不算解，兩條都符合的那一組才是聯立方程式的解。"
 }
+},
+similar_triangles: {
+skillId: "geometry_props",
+title: "相似形，就是放大照片不變形",
+subtitle: "每一邊都放大同一個倍數，形狀才不會變",
+duration: "約 1 分鐘",
+cardText: "小三角形三邊是 3、4、5，把它放大 2 倍，每一邊都要乘以 2，變成 6、8、10；不能只有一邊變長，那樣就像照片被拉變形。看完最後有一題小測驗，答錯會給提示，可以再選一次。",
+scenes: [
+{focus:"intro", seconds:7, equation:"小三角形三邊：3、4、5",
+caption:"左邊是小三角形，三邊長分別是 3、4、5。右邊把它放大，就像在手機上把照片拉大一樣：形狀完全一樣，只是整體變大。"},
+{focus:"zoom", seconds:8, equation:"放大 2 倍：3→6，4→8，5→10",
+caption:"這次放大倍數是 2，所以每一邊都要乘以 2：3 變成 6，4 變成 8，5 變成 10。不能只有一邊變長、其他邊不動，那樣照片就變形了。"},
+{focus:"check", seconds:8, equation:"6÷3＝2，8÷4＝2，10÷5＝2",
+caption:"檢查一下：6 除以 3 等於 2，8 除以 4 等於 2，10 除以 5 也等於 2。三邊放大的倍數都一樣，這兩個三角形就是相似形。"},
+{focus:"rule", seconds:8, equation:"相似形＝每一邊同倍數",
+caption:"記住一句話：相似形不是「看起來差不多」，而是每一邊都放大或縮小同一個倍數。只要先算出倍數，就能算出不知道的那一邊。"},
+{focus:"quiz", seconds:0, equation:"最短邊 3 變 9，放大幾倍？",
+caption:"換你試試看。還是三邊 3、4、5 的小三角形，這次大三角形的最短邊是 9。先算放大倍數，再想其他兩邊是多少。想好之後再選出答案。"}
+],
+quiz: {
+question:"小三角形三邊是 3、4、5。大三角形和它相似，最短邊是 9。請問大三角形的其他兩邊是多少？",
+choices:["6 和 8，因為放大 2 倍", "12 和 15，因為放大 3 倍", "7 和 9，把數字變大就好"],
+answerIndex:1,
+wrongHint:"先算放大倍數：最短邊從 3 變成 9，是放大幾倍？每一邊都要乘同一個倍數，再用這個倍數去乘 4 和 5。再選一次看看。",
+wrongHints:[
+"6 和 8 是放大 2 倍的結果，可是這次最短邊從 3 變成 9，9 除以 3 等於 3，放大的是 3 倍，不是 2 倍。再選一次看看。",
+"",
+"相似形不是把數字隨便變大，也不是每一邊加同一個數，而是每一邊乘同一個倍數。先算 9 除以 3 是幾倍，再乘 4 和 5。再選一次看看。"
+],
+rightText:"答對了！最短邊 3 變 9，是放大 3 倍，所以 4 乘以 3 等於 12、5 乘以 3 等於 15。記住：先算倍數，每一邊都乘同一個倍數，形狀才不會變。"
+}
 }
 };
 function hasLesson(skillId){ return !!CONCEPT_LESSONS[skillId]; }
 /* 沒有自己節點的動畫掛在相關節點與題目上加入口：
-   聯立方程式掛在簡單方程式與一次函數（它的兩條線索各來自這兩課）。 */
+   聯立方程式掛在簡單方程式與一次函數（它的兩條線索各來自這兩課）；
+   相似形掛在三角形與四邊形性質與畢氏定理（都是三角形相關節點），
+   看完接著練三角形與四邊形性質題目。 */
 var LESSON_LINKS = {
 equation: ["system_of_equations"],
-linear_function: ["system_of_equations"]
+linear_function: ["system_of_equations"],
+geometry_props: ["similar_triangles"],
+pythagoras: ["similar_triangles"]
 };
 function lessonsForSkill(skillId){
 var ids = hasLesson(skillId) ? [skillId] : [];
@@ -4888,7 +4935,56 @@ if (note) out += text(220, 330, "lin-note", note);
 return '<svg class="lesson-svg lin-svg sys-svg" data-focus="' + focus +
 '" viewBox="0 0 440 342" role="img" aria-label="' + aria + '">' + out + '</svg>';
 }
-var LESSON_SVG = {pythagoras: pythagorasSvg, equation: equationSvg, radicals: radicalsSvg, polynomial: polynomialSvg, factoring: factoringSvg, quadratic: quadraticSvg, linear_function: linearSvg, system_of_equations: systemSvg};
+function similarSvg(focus){
+/* 相似形：小三角形 3-4-5（每單位 22px）放大 2 倍成 6-8-10；
+   quiz 只標大三角形最短邊 9、其他兩邊打問號，不洩漏答案。 */
+function text(x, y, cls, str, extra){
+return '<text class="' + cls + '" x="' + x + '" y="' + y + '"' +
+(extra || "") + '>' + str + '</text>';
+}
+var quiz = focus === "quiz";
+var bigDim = focus === "intro";
+var bigAnim = focus === "zoom" || quiz;
+var out = "";
+out += '<polygon class="tri-small" points="45,255 45,189 133,255"/>' +
+text(24, 228, "side-small", "3") +
+text(82, 282, "side-small", "4") +
+text(96, 212, "side-small", "5");
+out += '<polygon class="tri-big' + (bigDim ? " tri-dim" : "") +
+(bigAnim ? " sim-anim" : "") + '" points="185,255 185,123 361,255"/>';
+if (quiz){
+out += text(152, 196, "side-big sim-anim", "9") +
+text(262, 282, "side-big sim-anim", "？") +
+text(292, 178, "side-big sim-anim", "？");
+} else {
+var labCls = "side-big" + (bigDim ? " tri-dim" : "") +
+(focus === "zoom" ? " sim-anim" : "");
+out += text(152, 196, labCls, "6") +
+text(262, 282, labCls, "8") +
+text(292, 178, labCls, "10");
+}
+if (focus === "zoom" || focus === "check" || focus === "rule"){
+out += text(150, 120, "zoom" + (focus === "zoom" ? " sim-anim" : ""),
+"×2", ' text-anchor="middle"');
+}
+if (focus === "check"){
+out += text(220, 312, "ratio sim-anim", "6÷3＝2　8÷4＝2　10÷5＝2");
+}
+var note = {
+intro:"像把照片拉大：形狀一樣，只是變大",
+zoom:"每一邊都乘以 2，不能只變一邊",
+check:"三邊放大的倍數都一樣，就是相似形",
+rule:"先算倍數，就能算出不知道的那一邊",
+quiz:"最短邊 3 變 9，其他兩邊是多少？"
+}[focus];
+if (note) out += text(220, 334, "sim-note", note);
+var aria = quiz ?
+"小三角形三邊是 3、4、5，大三角形最短邊是 9，其他兩邊先打問號，要選出正確的兩邊" :
+"小三角形三邊是 3、4、5，放大 2 倍成大三角形，三邊是 6、8、10，每一邊都放大同一個倍數";
+return '<svg class="lesson-svg sim-svg" data-focus="' + focus +
+'" viewBox="0 0 440 342" role="img" aria-label="' + aria + '">' + out + '</svg>';
+}
+var LESSON_SVG = {pythagoras: pythagorasSvg, equation: equationSvg, radicals: radicalsSvg, polynomial: polynomialSvg, factoring: factoringSvg, quadratic: quadraticSvg, linear_function: linearSvg, system_of_equations: systemSvg, similar_triangles: similarSvg};
 function renderLesson(){
 applyTheme();
 clearLessonTimer();
